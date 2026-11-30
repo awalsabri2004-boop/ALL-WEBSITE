@@ -43,6 +43,11 @@ backend/
 - **Java 17+** — Download from https://adoptium.net
 - **Maven 3.6+** — Download from https://maven.apache.org/download.cgi
 
+### Security (important for public/demo use)
+- Default demo account: `admin / admin123` (seeded on first run). **Change the password immediately** after first login.
+- H2 console is enabled for local debugging, but `web-allow-others` is set to `false` by default for safety. Only enable it on a trusted local network.
+- Do **not** commit `backend/data/*.mv.db`, `*.trace.db`, or `target/`. A `.gitignore` is included.
+
 ### Check you have them:
 ```bash
 java -version
