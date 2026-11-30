@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My First App</title>
+<style>
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0f172a; color:#e2e8f0; text-align:center; padding-top:80px; }
+  h1 { color:#38bdf8; }
+  button { background:#2563eb; color:white; border:none; padding:14px 24px; font-size:1rem; border-radius:10px; cursor:pointer; }
+  button:hover { background:#1d4ed8; }
+  p { font-size:1.2rem; }
+  .hint { color:#94a3b8; max-width:600px; margin:30px auto; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<h1 id="title">FIRST APP SHAH</h1>
+<p>You clicked the button <strong id="count">0</strong> times.</p>
+<button onclick="clicked()">PRESS ME</button>
+
+<div class="hint">
+  <strong>Try this:</strong> open this file in VS Code, change the words
+  <em>MY FIRST APP</em> and <em>PRESS ME</em> to anything you want, press Ctrl+S,
+  then refresh this page. You just made your first change to an app.
+  <br><br>
+  The number is saved in your browser, so it stays even after you refresh.
+</div>
+
+<script>
+// This number starts at zero, unless we saved one before.
+let n = Number(localStorage.getItem('myFirstCount') || 0);
+document.getElementById('count').textContent = n;
+
+// This function runs when you click the button.
+function clicked() {
+  n = n + 1;
+  localStorage.setItem('myFirstCount', n);
+  document.getElementById('count').textContent = n;
+}
+</script>
+
+</body>
+</html>

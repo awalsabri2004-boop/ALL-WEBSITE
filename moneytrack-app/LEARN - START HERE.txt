@@ -1,0 +1,83 @@
+========================================================
+  LEARN - START HERE  (your first steps to making apps)
+========================================================
+
+You are NOT stupid. An app is just 3 simple pieces:
+
+  1. FRONT  = what you see and click  (HTML + CSS + JavaScript)
+  2. BRAIN  = rules / backend         (Java Spring Boot)
+  3. STORE  = where data sleeps       (H2 database file)
+
+Our MoneyTrack app:
+  FRONT  -> MONEY TRACKING\index.html , MONEY TRACKING\css\style.css , MONEY TRACKING\js\app.js
+  BRAIN  -> MONEY TRACKING\backend\src\main\java\...
+  STORE  -> MONEY TRACKING\backend\data\moneytrack.mv.db
+
+--------------------------------------------------------
+YOUR FIRST 3 CHANGES (do them one at a time)
+--------------------------------------------------------
+
+CHANGE 1 - change the app name
+  Open:  MONEY TRACKING\index.html
+  Find line 6:  <title>MoneyTrack — Your Personal Finance App</title>
+  Change the words between <title> and </title> to your name.
+  Save (Ctrl+S). Refresh the browser. See the browser tab change.
+
+CHANGE 2 - change a colour
+  Open:  MONEY TRACKING\css\style.css
+  Find the block near the top that starts with: :root {
+  Look for:  --green: #22c55e;
+  Change it to: --green: #eab308;
+  Save. Refresh the browser. Green things turned yellow.
+
+CHANGE 3 - add your own category
+  Open:  MONEY TRACKING\js\app.js
+  Find:  const INCOME_CATS = [
+  Add this line inside the list:
+      { emoji: '🐟', label: 'Fishing' },
+  Save. Refresh. Click "Add Income" - your new category is there.
+
+--------------------------------------------------------
+PRACTICE FILE
+--------------------------------------------------------
+
+Open the file "MY FIRST APP.html" in this folder.
+It is a tiny app with ONE button. Change the words in it,
+save, refresh, and see your change. That is exactly how
+programmers make apps: small change, save, test, repeat.
+
+--------------------------------------------------------
+HOW TO MAKE A BRAND-NEW APP (the recipe)
+--------------------------------------------------------
+
+STEP 1  Make a new folder for your app.
+STEP 2  Make a file called index.html - this is the screen.
+STEP 3  Make a file called app.js - this reacts to clicks.
+STEP 4  Make a file called style.css - this makes it pretty.
+STEP 5  Open index.html in the browser. If it works offline, done!
+STEP 6  Only if you need data saved for everyone, add a backend
+        (Java Spring Boot) and a database - like we did here.
+
+Start small. A counter, a to-do list, a quiz. Then grow it.
+
+--------------------------------------------------------
+THE LOOP YOU WILL USE FOREVER
+--------------------------------------------------------
+
+   WRITE CODE  ->  SAVE  ->  REFRESH  ->  TEST  ->  FIX
+
+That's it. Professionals do the same loop, just with bigger files.
+
+--------------------------------------------------------
+LEARNING ORDER (easy to hard)
+--------------------------------------------------------
+
+  1. HTML   - the boxes and buttons
+  2. CSS    - colours and layout
+  3. JavaScript - make buttons do something
+  4. Java / Spring Boot - the backend
+  5. Databases - saving data permanently
+
+You already have all of it installed and running. Just edit,
+save and refresh. Ask me any time and I will show you the exact
+line to change.

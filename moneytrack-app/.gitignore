@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Java / Maven
+MONEY TRACKING/backend/target/
+**/target/
+
+# Local database / runtime data (DO NOT SHARE)
+MONEY TRACKING/backend/data/
+**/*.mv.db
+**/*.trace.db
+**/*.lock.db
+
+# Logs
+*.log
+
+# Local helper artifacts
+app-running.png
+LIVE-VIEW.png
+PHONE-QR.png
+ICON-PREVIEW.png
+GO-ICON.png
+OPEN ON PHONE.html
+LIVE VIEW.html
+make_icon.py
+OLD SHORTCUTS/

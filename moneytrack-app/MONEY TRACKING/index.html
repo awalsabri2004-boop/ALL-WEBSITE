@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MoneyTrack — Your Personal Finance App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TOP BAR (mobile)
+══════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="bnav-toggle" id="bnavToggle" onclick="toggleMobileNav()" title="Hide menu">⌄</button>
+    <div class="app-logo">Money<span>Track</span></div>
+  </div>
+  <div class="topbar-right">
+    <span class="conn-badge" id="connStatus">⚫ Offline</span>
+    <span class="month-badge" id="topbarMonth">Nov 2026</span>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR (desktop)
+  ══════════════════════════════════════ -->
+  <aside class="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse menu">«</button>
+    <div class="sidebar-logo">Money<span>Track</span></div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="switchPage('dashboard', this)">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('transactions', this)">
+        <span class="nav-icon">💳</span><span class="nav-label">Transactions</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('budget', this)">
+        <span class="nav-icon">🎯</span><span class="nav-label">Budget</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('debt', this)">
+        <span class="nav-icon">💸</span><span class="nav-label">Debt</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('admin', this)" id="nav-admin">
+        <span class="nav-icon">🔐</span><span class="nav-label">Admin</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('stats', this)">
+        <span class="nav-icon">📊</span><span class="nav-label">Statistics</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('settings', this)">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-conn" id="sidebarConn">⚫ Offline Mode</div>
+      <div class="sidebar-month">
+        <label>Viewing Month</label>
+        <select class="month-select" id="sidebarMonth" onchange="onMonthChange(this.value)"></select>
+      </div>
+      <button class="sidebar-signout" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-title">Dashboard</div>
+      <div class="month-filter-mobile">
+        <select id="mobileMonth" onchange="onMonthChange(this.value)"></select>
+      </div>
+      <div class="balance-hero">
+        <div class="balance-label">Total Balance</div>
+        <div class="balance-amount" id="heroBalance">RM 0.00</div>
+        <div class="balance-note">Includes balance carried over from previous months</div>
+        <div class="balance-row">
+          <div class="mini-stat">
+            <div class="mini-stat-label"><span class="dot dot-green"></span> Income</div>
+            <div class="mini-stat-value income-val" id="heroIncome">RM 0.00</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label"><span class="dot dot-red"></span> Expenses</div>
+            <div class="mini-stat-value expense-val" id="heroExpense">RM 0.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="quick-btn quick-btn-income" onclick="openModal('income')"><span class="quick-btn-icon">＋</span><span class="quick-btn-text">Add Income</span></button>
+        <button class="quick-btn quick-btn-expense" onclick="openModal('expense')"><span class="quick-btn-icon">−</span><span class="quick-btn-text">Add Expense</span></button>
+        <button class="quick-btn quick-btn-debt" onclick="switchPage('debt', null)"><span class="quick-btn-icon">💸</span><span class="quick-btn-text">My Debts</span></button>
+        <button class="quick-btn quick-btn-bill" onclick="openBillModal()"><span class="quick-btn-icon">🏠</span><span class="quick-btn-text">Add Home Bill</span></button>
+      </div>
+      <div class="section-title">
+        Recent Transactions
+        <a onclick="switchPage('transactions', null)">View All →</a>
+      </div>
+      <div class="tx-list" id="recentList"></div>
+    </div>
+
+    <!-- TRANSACTIONS PAGE -->
+    <div class="page" id="page-transactions">
+      <div class="page-title">All Transactions</div>
+      <div class="month-filter-mobile">
+        <select id="mobileMonth2" onchange="onMonthChange(this.value)"></select>
+      </div>
+      <div class="quick-actions" style="margin-bottom:16px">
+        <button class="quick-btn quick-btn-income" onclick="openModal('income')"><span class="quick-btn-icon">＋</span><span class="quick-btn-text">Add Income</span></button>
+        <button class="quick-btn quick-btn-expense" onclick="openModal('expense')"><span class="quick-btn-icon">−</span><span class="quick-btn-text">Add Expense</span></button>
+      </div>
+      <div class="section-title">All Records</div>
+      <div class="tx-list" id="allTxList"></div>
+    </div>
+
+    <!-- BUDGET PAGE -->
+    <div class="page" id="page-budget">
+      <div class="page-title">Monthly Budget</div>
+      <div class="month-filter-mobile">
+        <select id="mobileMonth3" onchange="onMonthChange(this.value)"></select>
+      </div>
+      <div class="section-title">Budget Goals</div>
+      <div id="budgetList"></div>
+      <div class="budget-add-form">
+        <h3>➕ Set a Budget Limit</h3>
+        <div class="inline-form">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="budgetCat">
+              <option value="🍔 Food">🍔 Food</option>
+              <option value="🚌 Transport">🚌 Transport</option>
+              <option value="🛍️ Shopping">🛍️ Shopping</option>
+              <option value="💊 Health">💊 Health</option>
+              <option value="🎮 Entertainment">🎮 Entertainment</option>
+              <option value="💡 Bills">💡 Bills</option>
+              <option value="📚 Education">📚 Education</option>
+              <option value="🏠 Housing">🏠 Housing</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Limit (RM)</label>
+            <input type="number" class="form-input" id="budgetAmount" placeholder="e.g. 500" min="1" />
+          </div>
+          <button class="btn-sm" onclick="addBudget()">Set</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEBT PAGE -->
+    <div class="page" id="page-debt">
+      <div class="page-title">Debt Calculator</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Debt</div>
+          <div class="stat-card-value" id="debtTotal">RM 0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Total Paid</div>
+          <div class="stat-card-value text-green" id="debtPaid">RM 0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Still Owe</div>
+          <div class="stat-card-value text-red" id="debtRemaining">RM 0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Time to Clear</div>
+          <div class="stat-card-value" id="debtMonths">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Paid Progress</div>
+          <div class="stat-card-value text-green" id="debtPercent">0%</div>
+        </div>
+      </div>
+      <div class="budget-bar-bg" style="margin-bottom:18px">
+        <div class="budget-bar-fill ok" id="debtOverallBar" style="width:0%"></div>
+      </div>
+      <div class="section-title">My Debts</div>
+      <div id="debtList"></div>
+      <div class="budget-add-form">
+        <h3>➕ Add a Debt</h3>
+        <div class="inline-form">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Name (e.g. Car loan)</label>
+            <input type="text" class="form-input" id="debtName" placeholder="e.g. Credit Card" />
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Total Amount (RM)</label>
+            <input type="number" class="form-input" id="debtTotalInput" placeholder="e.g. 5000" min="1" />
+          </div>
+        </div>
+        <div class="inline-form" style="margin-top:10px">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Pay Each Month (RM)</label>
+            <input type="number" class="form-input" id="debtMonthly" placeholder="e.g. 300" min="0" />
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Note (optional)</label>
+            <input type="text" class="form-input" id="debtNote" placeholder="e.g. bank BIMB" />
+          </div>
+        </div>
+        <button class="btn-sm" style="margin-top:12px" onclick="addDebt()">Add Debt</button>
+      </div>
+    </div>
+
+    <!-- STATS PAGE -->
+    <div class="page" id="page-stats">
+      <div class="page-title">Statistics</div>
+      <div class="month-filter-mobile">
+        <select id="mobileMonth4" onchange="onMonthChange(this.value)"></select>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Avg Daily Spend</div>
+          <div class="stat-card-value text-red" id="statAvgSpend">RM 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Savings Rate</div>
+          <div class="stat-card-value text-green" id="statSavings">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Top Category</div>
+          <div class="stat-card-value" style="font-size:1rem" id="statTopCat">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Transactions</div>
+          <div class="stat-card-value text-muted" id="statCount">0</div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Income vs Expenses — Last 6 Months</div>
+        <div class="bar-chart" id="barChart"></div>
+        <div style="display:flex;gap:16px;margin-top:12px;font-size:0.72rem;color:var(--muted)">
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block"></span>Income</span>
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--red);display:inline-block"></span>Expenses</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Top Expense Categories</div>
+        <div class="cat-breakdown" id="catBreakdown"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div class="page" id="page-settings">
+      <div class="page-title">Settings</div>
+      <div class="settings-group">
+        <div class="settings-label">Backend Connection</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">🔌</span> Java Backend</div>
+          <div>
+            <span id="backendStatusText" style="font-size:0.82rem;color:var(--muted);margin-right:10px">Checking...</span>
+            <button class="btn-sm" onclick="reconnectBackend()">Reconnect</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">🌐</span> Backend URL</div>
+          <input type="text" class="form-input" style="width:auto;padding:7px 12px" id="backendUrlInput"
+            value="http://localhost:8080" onchange="setBackendUrl(this.value)" />
+        </div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">Preferences</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">💱</span> Currency</div>
+          <select class="form-input" style="width:auto;padding:7px 12px" id="currencySelect" onchange="saveSetting('currency', this.value)">
+            <option value="RM">RM (Malaysian Ringgit)</option>
+            <option value="USD">$ (US Dollar)</option>
+            <option value="SGD">SGD (Singapore Dollar)</option>
+            <option value="EUR">€ (Euro)</option>
+            <option value="GBP">£ (Pound)</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">👤</span> Name</div>
+          <input type="text" class="form-input" style="width:auto;padding:7px 12px" id="nameInput"
+            placeholder="Your name" oninput="saveSetting('name', this.value)" />
+        </div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">Account</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">🚪</span> Sign Out</div>
+          <button class="btn-sm" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">Data</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">📤</span> Export Data</div>
+          <button class="btn-sm" onclick="exportData()">Export JSON</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">📥</span> Import Data</div>
+          <label class="btn-sm" style="cursor:pointer">Import <input type="file" accept=".json" style="display:none" onchange="importData(event)"/></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">🗑️</span> Clear All Data</div>
+          <button class="danger-btn" onclick="clearAllData()">Clear</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-label">About</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">ℹ️</span> Version</div>
+          <span style="color:var(--muted);font-size:0.82rem">1.0.0</span>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><span class="settings-icon">💾</span> Storage Used</div>
+          <span style="color:var(--muted);font-size:0.82rem" id="storageSize">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div class="page" id="page-admin">
+      <div class="page-title">Admin — Accounts</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Accounts</div>
+          <div class="stat-card-value" id="adminUserCount">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Signed In As</div>
+          <div class="stat-card-value" id="adminCurrentUser" style="font-size:1.1rem">—</div>
+        </div>
+      </div>
+      <div class="section-title">Registered Users</div>
+      <div id="adminUsers"></div>
+      <div class="budget-add-form">
+        <h3>➕ Create User</h3>
+        <div class="inline-form">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" id="adminNewUser" placeholder="e.g. shah" />
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Password</label>
+            <input type="text" class="form-input" id="adminNewPass" placeholder="e.g. mypass123" />
+          </div>
+        </div>
+        <div class="inline-form" style="margin-top:10px">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Role</label>
+            <select class="form-input" id="adminNewRole">
+              <option value="USER">USER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Display Name</label>
+            <input type="text" class="form-input" id="adminNewDisplay" placeholder="e.g. Shah" />
+          </div>
+        </div>
+        <button class="btn-sm" style="margin-top:12px" onclick="createUser()">Create User</button>
+        <p style="font-size:0.72rem;color:var(--muted);margin-top:10px">
+          Passwords are stored as secret codes (hashed). Nobody can read them — not even the admin.
+        </p>
+      </div>
+      <div class="budget-add-form">
+        <h3>🚪 Logout</h3>
+        <button class="btn-sm" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BOTTOM NAV (mobile)
+══════════════════════════════════════════ -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" onclick="switchPage('dashboard', this)" id="bnav-dashboard">
+    <span class="bnav-icon">🏠</span> Home
+  </button>
+  <button class="bnav-item" onclick="switchPage('transactions', this)" id="bnav-transactions">
+    <span class="bnav-icon">💳</span> Records
+  </button>
+  <button class="bnav-item" onclick="switchPage('budget', this)" id="bnav-budget">
+    <span class="bnav-icon">🎯</span> Budget
+  </button>
+  <button class="bnav-item" onclick="switchPage('debt', this)" id="bnav-debt">
+    <span class="bnav-icon">💸</span> Debt
+  </button>
+  <button class="bnav-item" onclick="switchPage('admin', this)" id="bnav-admin">
+    <span class="bnav-icon">🔐</span> Admin
+  </button>
+  <button class="bnav-item" onclick="switchPage('stats', this)" id="bnav-stats">
+    <span class="bnav-icon">📊</span> Stats
+  </button>
+  <button class="bnav-item" onclick="switchPage('settings', this)" id="bnav-settings">
+    <span class="bnav-icon">⚙️</span> Settings
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     ADD TRANSACTION MODAL
+══════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-title" id="modalTitle">Add Income</div>
+    <div class="type-toggle">
+      <button class="type-btn active-income" id="typeIncome" onclick="setType('income')">💚 Income</button>
+      <button class="type-btn" id="typeExpense" onclick="setType('expense')">❤️ Expense</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount</label>
+      <div class="amount-wrapper">
+        <span class="amount-currency" id="modalCurrency">RM</span>
+        <input type="number" class="form-input" id="txAmount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input type="text" class="form-input" id="txDesc" placeholder="e.g. Salary, McDonald's..." maxlength="60" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <div class="category-grid" id="catGrid"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="txDate" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-add" id="addBtn" onclick="submitTransaction()">Add Income</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

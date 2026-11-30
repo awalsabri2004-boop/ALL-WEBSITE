@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - MoneyTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN PAGE — own HTML, own CSS, own JS
+name ═══════════════════════════════════════════ -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo">Money<span>Track</span></div>
+    <div class="login-sub">🔐 Sign in to continue</div>
+
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" id="loginUser" placeholder="admin" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="pass-wrap">
+          <input type="password" class="form-input" id="loginPass" placeholder="password" autocomplete="current-password" />
+          <button type="button" class="pass-eye" id="passEye" onclick="togglePassword()">👁</button>
+        </div>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+
+    <div class="login-hint">
+      First time? Admin login is <b>admin</b> / <b>admin123</b><br />
+      Need the backend? Double-click desktop <b>GO</b>.
+    </div>
+  </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does my MoneyTrack data go?</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:32px; }
+  h1 { color:#38bdf8; margin-top:0; }
+  .lead { font-size:1.15rem; max-width:800px; line-height:1.6; color:#cbd5e1; }
+  .cards { display:flex; gap:20px; flex-wrap:wrap; margin:28px 0; }
+  .card { flex:1 1 320px; background:#1e293b; border:2px solid #334155; border-radius:14px; padding:22px; }
+  .card.browser { border-color:#22c55e; }
+  .card.server  { border-color:#f59e0b; }
+  .card h2 { margin:0 0 8px; font-size:1.25rem; }
+  .tag { display:inline-block; padding:3px 10px; border-radius:20px; font-size:.75rem; font-weight:bold; margin-bottom:10px; }
+  .browser .tag { background:rgba(34,197,94,.2); color:#86efac; }
+  .server .tag { background:rgba(245,158,11,.2); color:#fcd34d; }
+  .path { background:#0b1220; padding:12px; border-radius:8px; word-break:break-all; font-family:Consolas,monospace; font-size:.9rem; color:#a5f3fc; }
+  code { background:#0b1220; padding:2px 6px; border-radius:4px; color:#fde68a; }
+  ul { line-height:1.8; }
+  .arrow { text-align:center; font-size:1.5rem; color:#94a3b8; margin:0; }
+  a.btn { display:inline-block; background:#2563eb; color:white; text-decoration:none; padding:12px 18px; border-radius:8px; margin:6px 6px 6px 0; font-weight:600; }
+  a.btn.green { background:#16a34a; }
+  a.btn.orange { background:#d97706; }
+  .note { background:#1e293b; border-left:4px solid #38bdf8; padding:14px 18px; border-radius:8px; margin-top:24px; }
+  .steps { counter-reset:s; list-style:none; padding-left:0; }
+  .steps li { counter-increment:s; margin:10px 0; }
+  .steps li:before { content:counter(s) ". "; color:#38bdf8; font-weight:bold; }
+  .do-now { background:#fef3c7; color:#422006; border:4px solid #f59e0b; border-radius:14px; padding:22px 26px; margin:24px 0; }
+  .do-now h2 { color:#92400e; margin:0 0 12px; }
+  .do-now ol { font-size:1.15rem; line-height:1.9; margin:0; padding-left:28px; }
+  .do-now code { background:#fde68a; color:#78350f; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>Where does my MoneyTrack data go?</h1>
+<p class="lead">
+  The short answer: <strong style="color:#86efac">TWO places</strong>. Your browser keeps a copy so the app works offline,
+  and a file on your C: drive keeps the real copy when the Java backend is running. When the backend connects,
+  the app copies data between them so they match.
+</p>
+
+<div class="do-now">
+  <h2>DO THIS NOW - just follow the numbers</h2>
+  <ol>
+    <li>Look at the tabs at the top of your browser. Find the one called <strong>H2 Console</strong> and click it.</li>
+    <li>In the box labelled <strong>JDBC URL</strong>, delete everything and type exactly: <code>jdbc:h2:file:./data/moneytrack</code></li>
+    <li>In the <strong>User Name</strong> box, type exactly: <code>moneytrack</code><br>
+        <span style="color:#b91c1c;font-weight:bold">IMPORTANT: do NOT type "Test" here. "Test" is the word you type later in the app as a description. This box is only for the login name: moneytrack.</span></li>
+    <li>Leave the <strong>Password</strong> box empty. Do not type anything there.</li>
+    <li>Click the green <strong>Connect</strong> button.</li>
+    <li>On the left you will see <strong>TRANSACTIONS</strong>, <strong>BUDGETS</strong>, <strong>APP_SETTINGS</strong>. Double-click <strong>TRANSACTIONS</strong> to see the data.</li>
+    <li>Now go back to the tab called <strong>Where does my MoneyTrack data go?</strong> and click the green button <strong>Open MoneyTrack app</strong>.</li>
+    <li>Click <strong>Add Income</strong>, type <code>50</code>, type <code>Test</code>, choose a category, then click <strong>Add Income</strong> at the bottom of the popup.</li>
+    <li>Go back to the H2 Console tab and click <strong>TRANSACTIONS</strong> again. Your new row is there. That is your data, saved on the hard drive.</li>
+  </ol>
+</div>
+
+<div class="cards">
+  <div class="card browser">
+    <span class="tag">PLACE 1 - YOUR BROWSER (offline copy)</span>
+    <h2>Inside Chrome / Edge</h2>
+    <p>You cannot see this as a normal file. It is stored in the browser's <code>localStorage</code> under:</p>
+    <div class="path">moneytrack_data<br>mt_backendUrl</div>
+    <p>It lets you add income and expenses even when the backend is off. To back it up: <strong>Settings - Export JSON</strong>.</p>
+  </div>
+
+  <div class="card server">
+    <span class="tag">PLACE 2 - YOUR HARD DRIVE (real copy)</span>
+    <h2>Inside the MONEY TRACKING folder</h2>
+    <p>This is a real H2 database file, created when the backend starts:</p>
+    <div class="path">C:\Users\User\APPSHAH\MY APP MONEY TRACKER\MONEY TRACKING\backend\data\moneytrack.mv.db</div>
+    <p>You can look inside it using the H2 Console in your browser (details below).</p>
+  </div>
+</div>
+
+<p class="arrow">Browser copy &nbsp;⟷&nbsp; Hard-drive copy &nbsp; (sync when backend is running)</p>
+
+<div class="note">
+  <strong>How to see the hard-drive copy:</strong>
+  <ol class="steps">
+    <li>Make sure the backend is running (double-click <code>START.bat</code>).</li>
+    <li>Open <a href="http://localhost:8080/h2-console" target="_blank">http://localhost:8080/h2-console</a></li>
+    <li>Type exactly:
+      <div class="path">JDBC URL: jdbc:h2:file:./data/moneytrack<br>User: moneytrack<br>Password: (leave empty)</div>
+    </li>
+    <li>Click <strong>Connect</strong>. You will see tables named <code>TRANSACTIONS</code>, <code>BUDGETS</code> and <code>APP_SETTINGS</code>.</li>
+  </ol>
+</div>
+
+<div class="note">
+  <strong>Common worry:</strong> "If I add data while offline, will I lose it?"
+  No. The offline copy stays in your browser. When the backend starts, the app pushes those records into the database file automatically.
+</div>
+
+<p>
+  <a class="btn green" href="MONEY%20TRACKING/index.html" target="_blank">Open MoneyTrack app</a>
+  <a class="btn orange" href="http://localhost:8080/h2-console" target="_blank">Open H2 Console (look at the data)</a>
+  <a class="btn" href="file:///C:/Users/User/APPSHAH/MY%20APP%20MONEY%20TRACKER/MONEY%20TRACKING/backend/data">Open data folder</a>
+  <a class="btn" href="START.bat">Download/see START.bat</a>
+</p>
+
+</body>
+</html>
