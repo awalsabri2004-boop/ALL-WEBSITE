@@ -23,6 +23,8 @@ body {
   background: var(--paper);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 img { max-width: 100%; display: block; }
@@ -220,4 +222,23 @@ footer.site {
   header.site .wrap { height: 62px; }
   .hero-s { padding: 54px 0 46px; }
   section.s { padding: 48px 0; }
+  .hero-s .cta { flex-direction: column; }
+  .hero-s .cta .btn { width: 100%; }
+  .split { gap: 24px; }
+  .photo-holder { min-height: 220px; }
+}
+
+@media (max-width: 400px) {
+  .wrap { padding: 0 14px; }
+  .logo { font-size: 16px; gap: 7px; }
+  .logo .mark { width: 26px; height: 26px; }
+  header.site .wrap .btn { padding: 10px 14px; font-size: 13px; }
+  .hero-s h1 { letter-spacing: -0.7px; }
+  .item { padding: 13px 14px; }
+  .card-s { padding: 18px; }
+  .contact-s { padding: 50px 0; }
+}
+
+@media (min-width: 1400px) {
+  .wrap { max-width: 1120px; }
 }
